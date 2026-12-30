@@ -4,6 +4,7 @@ node_modules
 extension.crx
 extension.pem
 *.zip
+!md-reader-3.6.33-unlocked.zip
 .vscode/settings.json
 .idea
 .fleet
