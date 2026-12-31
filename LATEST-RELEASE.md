@@ -3,6 +3,8 @@
 > 实测时间：2026-12-30 09:55–10:00（Asia/Shanghai）
 > 实测基线：Chrome 已安装 3.6.33；用于对比的同版本解包快照未入库
 > 机器可读登记：[release-channels.json](release-channels.json)　一键获取脚本：[tools/fetch-latest-md-reader.ps1](tools/fetch-latest-md-reader.ps1)
+>
+> 当前本地交付基线：**3.6.34 解锁版**（见 [UNLOCKED-README.md](UNLOCKED-README.md)）；本页渠道实测数据为 2026-12-30 的历史快照（当时商店最新为 3.6.33），未随本地升版改写；一键获取脚本的 `-BaselineVersion` 默认值已同步为 3.6.34。
 
 ## 结论（TL;DR）
 
@@ -164,7 +166,7 @@ https://edge.microsoft.com/extensionwebstorebase/v1/crx?response=redirect&x=id%3
 | `-ExtensionId` | `medapdbncneneejhbgcjceippjlfkmkg` | Chrome 扩展 ID |
 | `-ProdVersion` | `131.0.0.0` | 传给更新服务的 `prodversion` |
 | `-UpdateBaseUrl` | `https://clients2.google.com/service/update2/crx` | Chrome 更新服务地址 |
-| `-BaselineVersion` | `3.6.33` | 仅用于摘要中提示「与基线相同/有新版本」 |
+| `-BaselineVersion` | `3.6.34` | 仅用于摘要中提示「与基线相同/有新版本」（默认值为当前本地解锁版基线） |
 | `-ForceDownload` | 关 | 忽略已缓存 CRX，强制重新下载 |
 
 兼容 Windows PowerShell 5.1 与 PowerShell 7（pwsh）；脚本源码为纯 ASCII，PS 5.1 无需 BOM 也能正常解析。只读访问网络和用户 Chrome profile 无关，不会读写 `%LOCALAPPDATA%\Google\Chrome` 下任何文件。
@@ -217,7 +219,7 @@ latest-release.json         # 摘要：版本、哈希、大小、CRX 头长度�
 
 ## 七、后续更新流程（下载 → diff → 重打解锁补丁 → 重打包 → 验证）
 
-1. **下载最新版**：在仓库根目录运行 `.\tools\fetch-latest-md-reader.ps1`（默认输出目录为 `%TEMP%\md-reader-latest`，可用 `-OutputDirectory` 覆盖）。看摘要里的 `latestVersion` 与 `baseline` 比较；若仍是 3.6.33 则结束。脚本也会在 `latest-release.json` 的 `baselineNote` 给出提示。
+1. **下载最新版**：在仓库根目录运行 `.\tools\fetch-latest-md-reader.ps1`（默认输出目录为 `%TEMP%\md-reader-latest`，可用 `-OutputDirectory` 覆盖）。看摘要里的 `latestVersion` 与 `baseline` 比较（当前本地基线 3.6.34；文首渠道实测数据为 2026-12-30 快照）；若与当前本地基线 3.6.34 相同则结束。脚本也会在 `latest-release.json` 的 `baselineNote` 给出提示。
 2. **解包产物就位**：新版本解包树位于 `<输出目录>\ext-<newVersion>\`（默认 `%TEMP%\md-reader-latest\ext-<newVersion>\`）。
 3. **与当前基线 diff**：
    ```powershell
@@ -248,6 +250,6 @@ latest-release.json         # 摘要：版本、哈希、大小、CRX 头长度�
 
 * [release-channels.json](release-channels.json) — 各渠道机器可读登记（渠道、URL、扩展 ID、HTTP 状态、版本、大小、哈希、备注）
 * [tools/fetch-latest-md-reader.ps1](tools/fetch-latest-md-reader.ps1) — 一键获取最新 Chrome CRX 并解包的脚本
-* [UNLOCKED-README.md](UNLOCKED-README.md) — 3.6.33 解锁版安装、解锁清单与使用说明
-* `unlocked-extension/`、`md-reader-3.6.33-unlocked.zip` — 3.6.33 解锁版解包目录与 ZIP 交付包
+* [UNLOCKED-README.md](UNLOCKED-README.md) — 3.6.34 解锁版安装、解锁清单与使用说明
+* `unlocked-extension/`、`md-reader-3.6.34-unlocked.zip` — 3.6.34 解锁版解包目录与 ZIP 交付包（旧包 `md-reader-3.6.33-unlocked.zip` 保留为历史归档）
 * 运行脚本后，输出目录（默认 `%TEMP%\md-reader-latest\`）下会生成 `latest-release.json`、`updatecheck.xml`、`md-reader-<version>.crx/.zip` 与 `ext-<version>/manifest.json`（例如 `ext-3.6.33/manifest.json`）；这些运行产物与已安装版本快照均未入库

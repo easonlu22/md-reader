@@ -71,8 +71,8 @@
    },
    "permissions": [ "storage", "tabs" ],
    "update_url": "https://clients2.google.com/service/update2/crx",
-   "version": "3.6.33",
-   "version_name": "3.6.33",
+   "version": "3.6.34",
+   "version_name": "3.6.34",
    "web_accessible_resources": [ {
       "matches": [ "\u003Call_urls>" ],
       "resources": [ "assets/*" ]

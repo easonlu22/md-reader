@@ -5,6 +5,7 @@ extension.crx
 extension.pem
 *.zip
 !md-reader-3.6.33-unlocked.zip
+!md-reader-3.6.34-unlocked.zip
 .vscode/settings.json
 .idea
 .fleet

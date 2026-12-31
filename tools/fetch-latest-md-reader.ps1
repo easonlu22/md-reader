@@ -31,7 +31,7 @@
     Chrome CRX update endpoint. Default: https://clients2.google.com/service/update2/crx
 
 .PARAMETER BaselineVersion
-    Version to compare against (for reporting only). Default: 3.6.33
+    Version to compare against (for reporting only). Default: 3.6.34
 
 .PARAMETER ForceDownload
     Re-download the CRX even if a cached copy with the expected SHA-256 exists.
@@ -51,7 +51,7 @@ param(
     [string]$ExtensionId = 'medapdbncneneejhbgcjceippjlfkmkg',
     [string]$ProdVersion = '131.0.0.0',
     [string]$UpdateBaseUrl = 'https://clients2.google.com/service/update2/crx',
-    [string]$BaselineVersion = '3.6.33',
+    [string]$BaselineVersion = '3.6.34',
     [switch]$ForceDownload
 )
 
